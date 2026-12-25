@@ -5,8 +5,8 @@
 <p align="center">
   <a href="https://github.com/halilozel1903/compose-sheets/actions/workflows/ci.yml"><img src="https://github.com/halilozel1903/compose-sheets/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://jitpack.io/#halilozel1903/compose-sheets"><img src="https://jitpack.io/v/halilozel1903/compose-sheets.svg" alt="JitPack"></a>
-  <img src="https://img.shields.io/badge/Kotlin-2.4-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin 2.4">
-  <img src="https://img.shields.io/badge/Jetpack%20Compose-BOM%202026.09-4285F4?logo=jetpackcompose&logoColor=white" alt="Jetpack Compose">
+  <img src="https://img.shields.io/badge/Kotlin-2.5-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin 2.5">
+  <img src="https://img.shields.io/badge/Jetpack%20Compose-BOM%202026.12-4285F4?logo=jetpackcompose&logoColor=white" alt="Jetpack Compose">
   <img src="https://img.shields.io/badge/minSdk-24-3DDC84?logo=android&logoColor=white" alt="minSdk 24">
   <img src="https://img.shields.io/badge/phone%20%26%20tablet-ready-2B5BD7" alt="Phone and tablet">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License"></a>
@@ -73,10 +73,10 @@ Then the dependency:
 
 ```kotlin
 dependencies {
-    implementation("com.github.halilozel1903.compose-sheets:compose-sheets:1.0.0")
+    implementation("com.github.halilozel1903.compose-sheets:compose-sheets:1.1.0")
 
     // Pure Kotlin logic only (detents, snapping, rubber-banding, scrim, side sheet decision):
-    // implementation("com.github.halilozel1903.compose-sheets:compose-sheets-core:1.0.0")
+    // implementation("com.github.halilozel1903.compose-sheets:compose-sheets-core:1.1.0")
 }
 ```
 
@@ -234,9 +234,20 @@ adb shell am start -n io.github.halilozel1903.sheets.sample/.MainActivity --es s
 | `sheets` | Compose: `DetentSheet`, `AdaptiveSheet`, `rememberSheetState`, `SheetDefaults`. Published as `compose-sheets` |
 | `sample` | Waypoint, a maps app for phones and tablets, with screenshot scenes |
 
+## Requirements
+
+- Android with `minSdk` 24 or higher
+- `compileSdk` 37.1 or higher (Compose BOM 2026.12 asks for it)
+- For the pure Kotlin module: any JVM or Android project on Java 17
+- To build this repository: JDK 17 or newer and Android SDK 37.2; the Gradle wrapper downloads the rest
+
 ## Tech stack
 
-Kotlin 2.4 · AGP 9.4 with built-in Kotlin · Gradle 9.6 · Jetpack Compose (BOM 2026.09) · custom `Layout` with `draggable` and `NestedScrollConnection` · `PredictiveBackHandler` · Material 3 · GitHub Actions with Android emulators
+Kotlin 2.5 · AGP 9.5 with built-in Kotlin · Gradle 9.9 · Jetpack Compose (BOM 2026.12) · custom `Layout` with `draggable` and `NestedScrollConnection` · `PredictiveBackHandler` · Material 3 · GitHub Actions with Android emulators
+
+## Contributing
+
+Issues and pull requests are welcome. Please run `./gradlew test` before opening a PR.
 
 ## License
 
